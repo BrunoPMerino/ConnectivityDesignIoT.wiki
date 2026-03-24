@@ -1,165 +1,171 @@
-# IoT Connectivity Design and Validation  
-## Air Quality Monitoring System – Sabana Centro
+# Diseño y Validación de Conectividad IoT  
+## Sistema de Monitoreo de Calidad del Aire – Sabana Centro
 
 ---
 
-## 1. Introduction
+## 1. Introducción
 
-Air quality represents a critical public health concern, especially due to exposure to particulate matter (PM2.5) and harmful gases.
+La calidad del aire representa un problema crítico de salud pública, especialmente debido a la exposición a material particulado fino (PM2.5) y gases contaminantes.
 
-This project proposes a distributed IoT-based air quality monitoring system that enables real-time data collection, processing, and visualization through interconnected sensor nodes.
+Este proyecto propone un sistema distribuido basado en IoT para el monitoreo de la calidad del aire en tiempo real, permitiendo la recolección, procesamiento y visualización de datos mediante nodos sensores interconectados.
 
-The objective of this document is to design and validate the connectivity component of the system, ensuring reliable communication between devices using IoT networking principles.
-
----
-
-## 2. Design Overview
-
-### 2.1 System Architecture
-
-The system is composed of multiple sensor nodes equipped with environmental sensors, including PM2.5, gas (MQ135), and environmental variables (temperature, humidity, and pressure using BME280).
-
-These nodes are interconnected through a Wireless Sensor Network (WSN) using WiFi technology.
-
-Each node transmits data to a central IoT server through a router acting as a gateway. The server is responsible for processing, storing, and visualizing the collected data.
-
-This architecture enables a scalable and distributed monitoring system.
+El objetivo de este documento es diseñar y validar el componente de conectividad del sistema, asegurando una comunicación confiable entre los dispositivos mediante principios de redes IoT.
 
 ---
 
-### 2.2 Network Type
+## 2. Diseño de la Conectividad
 
-A Wireless Sensor Network (WSN) was selected due to its flexibility, scalability, and reduced infrastructure requirements.
+### 2.1 Arquitectura del Sistema
 
-WiFi was chosen as the communication technology because:
-- It eliminates the need for physical wiring  
-- It allows easy deployment of new sensor nodes  
-- It integrates seamlessly with existing network infrastructure  
+El sistema está compuesto por múltiples nodos sensores equipados con sensores ambientales, incluyendo PM2.5, gas (MQ135) y variables ambientales como temperatura, humedad y presión (BME280).
 
----
+Estos nodos se interconectan a través de una red de sensores inalámbrica (WSN) utilizando tecnología WiFi.
 
-### 2.3 Data Flow
+Cada nodo transmite los datos a un servidor IoT central a través de un router que actúa como gateway. El servidor es responsable de procesar, almacenar y visualizar los datos recolectados.
 
-The system follows a structured data flow:
-
-1. Sensor nodes collect environmental data (PM2.5, gas concentration, temperature, humidity, pressure).
-2. Data is transmitted via WiFi to the router (gateway).
-3. The router forwards the data to the IoT server.
-4. The server processes, stores, and makes the data available for visualization.
-
-This approach ensures real-time monitoring and efficient data management.
+Esta arquitectura permite un sistema distribuido, escalable y eficiente para el monitoreo ambiental.
 
 ---
 
-### 2.4 Network Protocols
+### 2.2 Tipo de Red
 
-The system uses multiple communication protocols:
+Se seleccionó una red de sensores inalámbrica (WSN) debido a sus ventajas:
 
-- **WiFi**: Enables wireless communication between devices  
-- **IP (Internet Protocol)**: Provides addressing and routing within the network  
-- **MQTT**: Handles efficient data exchange within the IoT ecosystem  
+- Flexibilidad en la instalación  
+- Escalabilidad del sistema  
+- Reducción del cableado  
 
----
+La tecnología WiFi fue elegida porque:
 
-### 2.5 MQTT Implementation
-
-MQTT (Message Queuing Telemetry Transport) was selected as the primary communication protocol due to its lightweight nature and efficiency in IoT environments.
-
-#### Why MQTT?
-
-- Low bandwidth consumption  
-- Suitable for constrained devices (such as Arduino-based nodes)  
-- Supports publish/subscribe communication model  
-- Enables real-time data transmission  
-
-#### Implementation in the System
-
-- Sensor nodes act as **publishers**, sending environmental data  
-- The IoT server acts as the **MQTT broker**  
-- Applications or dashboards act as **subscribers**, receiving processed data  
-
-This model decouples system components and improves scalability, allowing new nodes to be added without modifying the system architecture.
+- Permite comunicación inalámbrica estable  
+- Facilita la integración con redes existentes  
+- Soporta transmisión de datos en tiempo real  
 
 ---
 
-## 3. Validation Process
+### 2.3 Flujo de Datos
 
-### 3.1 Simulation Setup
+El sistema sigue el siguiente flujo de datos:
 
-The system was implemented and validated using Cisco Packet Tracer.
+1. Los nodos sensores capturan datos ambientales (PM2.5, gases, temperatura, humedad y presión).
+2. Los datos se transmiten vía WiFi al router (gateway).
+3. El router envía la información al servidor IoT.
+4. El servidor procesa, almacena y permite la visualización de los datos.
 
-The simulation includes:
-- IoT sensor devices (representing air quality nodes)  
-- Wireless router (gateway)  
-- IoT server  
-
-All devices were configured within the same IP network to ensure connectivity.
+Este flujo garantiza monitoreo en tiempo real y una gestión eficiente de la información.
 
 ---
 
-### 3.2 Network Configuration
+### 2.4 Protocolos de Red
 
-Each device was assigned an IP address within the same subnet.
+El sistema utiliza múltiples protocolos de comunicación:
 
-The router was configured as the default gateway, enabling communication between devices.
-
-Wireless connectivity was established using WiFi configuration, allowing all nodes to connect to the same network.
-
----
-
-### 3.3 Connectivity Testing
-
-Connectivity was verified through:
-
-- Successful connection of devices to the wireless network  
-- Data transmission between sensor nodes and the IoT server  
-- Verification of communication across the network  
-
-All devices were able to communicate correctly, confirming the validity of the connectivity design.
+- **WiFi**: Permite la comunicación inalámbrica entre dispositivos  
+- **IP (Internet Protocol)**: Proporciona direccionamiento y enrutamiento  
+- **MQTT**: Gestiona el intercambio eficiente de datos en el sistema IoT  
 
 ---
 
-### 3.4 Challenges and Solutions
+### 2.5 Implementación de MQTT
 
-During the validation process, several challenges were encountered:
+MQTT (Message Queuing Telemetry Transport) fue seleccionado como protocolo principal de comunicación debido a su eficiencia en entornos IoT.
 
-- Initial connectivity issues due to incorrect IP configuration  
-- Delays in communication between devices  
+#### ¿Por qué MQTT?
 
-These issues were resolved by:
+- Bajo consumo de ancho de banda  
+- Ideal para dispositivos con recursos limitados  
+- Modelo de comunicación publish/subscribe  
+- Permite transmisión de datos en tiempo real  
 
-- Ensuring all devices were configured within the same network range  
-- Verifying correct gateway and addressing settings  
-- Adjusting network parameters in Cisco Packet Tracer  
+#### Implementación en el sistema
 
-This troubleshooting process improved the robustness and reliability of the system.
+- Los nodos sensores actúan como **publicadores (publishers)**, enviando datos  
+- El servidor IoT actúa como **broker MQTT**  
+- Las aplicaciones o dashboards actúan como **suscriptores (subscribers)**  
 
----
-
-## 4. Team Collaboration
-
-The project was developed collaboratively, ensuring effective contribution from all team members.
-
-- **Design and architecture**: Bruno & Brainer  
-- **Simulation and validation**: Bruno  
-- **Documentation and presentation**: Bruno  
-
-Regular discussions were conducted to align progress, share ideas, and resolve technical challenges.
+Este modelo desacopla los componentes del sistema y facilita la escalabilidad, permitiendo agregar nuevos nodos sin modificar la arquitectura.
 
 ---
 
-## 5. Conclusion
+## 3. Proceso de Validación
 
-The connectivity component of the IoT air quality monitoring system was successfully designed and validated.
+### 3.1 Configuración de la Simulación
 
-The use of a Wireless Sensor Network combined with the MQTT protocol ensures efficient, scalable, and real-time communication between devices.
+El sistema fue implementado y validado utilizando Cisco Packet Tracer.
 
-This implementation demonstrates how IoT technologies can be effectively applied to address environmental monitoring challenges, providing a flexible and expandable solution.
+La simulación incluye:
+
+- Dispositivos IoT (nodos sensores)  
+- Router inalámbrico (gateway)  
+- Servidor IoT  
+
+Todos los dispositivos fueron configurados dentro de la misma red IP para garantizar la conectividad.
 
 ---
 
-## 6. References
+### 3.2 Configuración de Red
 
-- MQTT.org – MQTT Protocol Specification  
-- Cisco Packet Tracer Documentation  
-- World Health Organization (WHO) – Air Quality Guidelines  
+Cada dispositivo fue asignado a una dirección IP dentro de la misma subred.
+
+El router fue configurado como gateway predeterminado, permitiendo la comunicación entre dispositivos.
+
+Se estableció conectividad inalámbrica mediante WiFi, asegurando que todos los nodos estuvieran conectados a la misma red.
+
+---
+
+### 3.3 Pruebas de Conectividad
+
+La conectividad se verificó mediante:
+
+- Conexión exitosa de los dispositivos a la red inalámbrica  
+- Transmisión de datos entre nodos sensores y servidor IoT  
+- Verificación de la comunicación dentro del entorno IoT  
+
+Todos los dispositivos lograron comunicarse correctamente, validando el diseño propuesto.
+
+---
+
+### 3.4 Problemas y Soluciones
+
+Durante el proceso de validación se presentaron algunos desafíos:
+
+- Problemas iniciales de conectividad debido a configuraciones incorrectas de IP  
+- Retrasos en la comunicación entre dispositivos  
+
+Estos problemas se resolvieron mediante:
+
+- Verificación de que todos los dispositivos estuvieran en la misma red  
+- Configuración correcta del gateway  
+- Ajustes en la configuración de red en Cisco Packet Tracer  
+
+Este proceso permitió mejorar la estabilidad y confiabilidad del sistema.
+
+---
+
+## 4. Trabajo en Equipo
+
+El proyecto se desarrolló de manera colaborativa, asegurando la participación de todos los integrantes:
+
+- **Diseño y arquitectura**: Bruno y Brainer  
+- **Simulación y validación**: Bruno  
+- **Documentación y presentación**: Bruno  
+
+Se realizaron reuniones periódicas para discutir avances, compartir ideas y resolver problemas técnicos.
+
+---
+
+## 5. Conclusión
+
+El componente de conectividad del sistema IoT de monitoreo de calidad del aire fue diseñado y validado exitosamente.
+
+El uso de una red de sensores inalámbrica junto con el protocolo MQTT permite una comunicación eficiente, escalable y en tiempo real entre los dispositivos.
+
+Este proyecto demuestra cómo las tecnologías IoT pueden aplicarse de manera efectiva para resolver problemáticas ambientales, ofreciendo una solución flexible y adaptable.
+
+---
+
+## 6. Referencias
+
+- MQTT.org – Especificación del protocolo MQTT  
+- Documentación de Cisco Packet Tracer  
+- Organización Mundial de la Salud (OMS) – Guías de calidad del aire  
